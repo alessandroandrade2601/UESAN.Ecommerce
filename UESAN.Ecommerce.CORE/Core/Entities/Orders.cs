@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using UESAN.Ecommerce.CORE.Core.Entities;
+
+namespace UESAN.Ecommerce.CORE.Infrastructure.Data;
+
+public partial class Orders
+{
+    public int Id { get; set; }
+
+    public DateTime? CreatedAt { get; set; }
+
+    public int? UserId { get; set; }
+
+    public string? Status { get; set; }
+
+    public decimal? TotalAmount { get; set; }
+
+    public virtual ICollection<OrderDetail> OrderDetail { get; set; } = new List<OrderDetail>();
+
+    public virtual ICollection<Payment> Payment { get; set; } = new List<Payment>();
+
+    public virtual User? User { get; set; }
+}
